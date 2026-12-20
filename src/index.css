@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "IBM Plex Sans Thai", "Anuphan", sans-serif;
+  --font-sans: "Anuphan", "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #070B12;
+  --color-cp-gold: #F5BC2E;
+  --color-cp-amber: #D99518;
+  --color-cp-crimson: #C81E2B;
+  --color-cp-deep-crimson: #7A1019;
+  --color-emerald-deep: #0C2F28;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sculptural editorial image shapes */
+.mask-arch {
+  border-radius: 999px 999px 1.75rem 1.75rem;
+}
+
+.mask-leaf {
+  border-radius: 3.25rem 1rem 3.25rem 1rem;
+}
+
+/* Subtle futuristic atmospheric lighting */
+.stage-bg-light {
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(245, 188, 46, 0.14), transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(200, 30, 43, 0.08), transparent 40%);
+}
+
+.stage-bg-dark {
+  background-image:
+    radial-gradient(circle at 86% 14%, rgba(245, 188, 46, 0.16), transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(200, 30, 43, 0.14), transparent 46%);
+}
+
+/* Museum editorial architectural dot grid */
+.bg-museum-grid {
+  background-image:
+    radial-gradient(rgba(245, 188, 46, 0.11) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Fine brass hairline corner brackets */
+.ornament-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(245, 188, 46, 0.52);
+  pointer-events: none;
+  z-index: 20;
+}
+.ornament-tl { top: 12px; left: 12px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 6px; }
+.ornament-tr { top: 12px; right: 12px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 6px; }
+.ornament-bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 6px; }
+.ornament-br { bottom: 12px; right: 12px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 6px; }
+
+/* Animated voice narration equalizer bars */
+@keyframes voicePulse {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+.voice-bar {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F5BC2E;
+  transform-origin: bottom;
+  animation: voicePulse 0.72s ease-in-out infinite;
+}
+
+/* 3D Perspective Stage */
+.deck-perspective {
+  perspective: 1800px;
+  perspective-origin: 50% 48%;
+}
+
+.slide-layer-base {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter, clip-path;
+}
+
+/* ── MODE 1: 3D Flip / Cube ─────────────────────────────── */
+@keyframes cubeEnterNext {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(58%, 0, -240px) rotateY(-46deg) scale(0.92);
+    filter: brightness(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cubeExitNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-58%, 0, -260px) rotateY(44deg) scale(0.88);
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes cubeEnterPrev {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(-58%, 0, -240px) rotateY(46deg) scale(0.92);
+    filter: brightness(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cubeExitPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(58%, 0, -260px) rotateY(-44deg) scale(0.88);
+    filter: brightness(0.45);
+  }
+}
+
+/* ── MODE 2: Portal Iris ────────────────────────────────── */
+@keyframes portalEnterNext {
+  0% {
+    opacity: 0.6;
+    clip-path: circle(6% at 88% 50%);
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 88% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes portalExitNext {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.93);
+    filter: blur(8px) brightness(0.55);
+  }
+}
+
+@keyframes portalEnterPrev {
+  0% {
+    opacity: 0.6;
+    clip-path: circle(6% at 12% 50%);
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 12% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes portalExitPrev {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.93);
+    filter: blur(8px) brightness(0.55);
+  }
+}
+
+/* ── MODE 3: Parallax Depth ─────────────────────────────── */
+@keyframes depthEnterNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, -180px) scale(0.86);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes depthExitNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 160px) scale(1.12);
+    filter: blur(10px);
+  }
+}
+
+@keyframes depthEnterPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -22px, 160px) scale(1.12);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes depthExitPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 26px, -180px) scale(0.86);
+    filter: blur(10px);
+  }
+}
+
+/* ── MODE 4: Magnetic Stack (VisionOS card sweep) ───────── */
+@keyframes stackEnterNext {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(104%, 0, 0) rotateZ(1.4deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes stackExitNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate3d(-12%, 0, -90px) scale(0.9);
+    filter: brightness(0.5);
+  }
+}
+
+@keyframes stackEnterPrev {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(-104%, 0, 0) rotateZ(-1.4deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes stackExitPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate3d(12%, 0, -90px) scale(0.9);
+    filter: brightness(0.5);
+  }
+}
+
+/* Ambient micro animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes beamSlash {
+  from {
+    opacity: 0;
+    transform: skewX(-16deg) translate3d(-18%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(-16deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes scalePop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Dual-layer transition utility classes (snappy & responsive) */
+.tx-cube-enter-next { animation: cubeEnterNext 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-cube-exit-next { animation: cubeExitNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-cube-enter-prev { animation: cubeEnterPrev 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-cube-exit-prev { animation: cubeExitPrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.tx-portal-enter-next { animation: portalEnterNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-portal-exit-next { animation: portalExitNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-portal-enter-prev { animation: portalEnterPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-portal-exit-prev { animation: portalExitPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.tx-depth-enter-next { animation: depthEnterNext 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-depth-exit-next { animation: depthExitNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-depth-enter-prev { animation: depthEnterPrev 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-depth-exit-prev { animation: depthExitPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.tx-stack-enter-next { animation: stackEnterNext 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-stack-exit-next { animation: stackExitNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tx-stack-enter-prev { animation: stackEnterPrev 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tx-stack-exit-prev { animation: stackExitPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.anim-rise { animation: riseIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-rise-delay-1 { animation: riseIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.anim-rise-delay-2 { animation: riseIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.anim-rise-delay-3 { animation: riseIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.anim-beam { animation: beamSlash 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-pop { animation: scalePop 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-float { animation: floatSlow 6s ease-in-out infinite; }
+.anim-orbit { animation: orbitSpin 68s linear infinite; }
+.anim-orbit-rev { animation: orbitSpinReverse 92s linear infinite; }
+
+.balance {
+  text-wrap: balance;
+}
+
+/* Cover diagonal geometric slash matching high-impact keynote aesthetic */
+.cover-crimson-beam {
+  transform: skewX(-16deg);
+}
+
+/* Sleek scrollbar inside slides/drawers */
+.deck-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.deck-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 188, 46, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-cube-enter-next,
+  .tx-cube-exit-next,
+  .tx-cube-enter-prev,
+  .tx-cube-exit-prev,
+  .tx-portal-enter-next,
+  .tx-portal-exit-next,
+  .tx-portal-enter-prev,
+  .tx-portal-exit-prev,
+  .tx-depth-enter-next,
+  .tx-depth-exit-next,
+  .tx-depth-enter-prev,
+  .tx-depth-exit-prev,
+  .tx-stack-enter-next,
+  .tx-stack-exit-next,
+  .tx-stack-enter-prev,
+  .tx-stack-exit-prev,
+  .anim-rise,
+  .anim-rise-delay-1,
+  .anim-rise-delay-2,
+  .anim-rise-delay-3,
+  .anim-beam,
+  .anim-pop,
+  .anim-float,
+  .anim-orbit,
+  .anim-orbit-rev {
+    animation: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4cm;
+  }
+  body {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

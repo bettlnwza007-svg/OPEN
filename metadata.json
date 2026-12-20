@@ -1,0 +1,6 @@
+{
+  "name": "ถอดรหัสภาวะผู้นำ ธนินท์ เจียรวนนท์ — 30 สไลด์",
+  "description": "สไลด์นำเสนอเชิงโต้ตอบ 30 หน้า เจาะลึกชีวิต 4 ยุค โครงสร้างความคิด ปรัชญา 3 ประโยชน์ และตัวเลขการเงินของเครือเจริญโภคภัณฑ์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
